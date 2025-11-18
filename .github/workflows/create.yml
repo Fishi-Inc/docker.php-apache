@@ -24,11 +24,6 @@ jobs:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
     
-    - name: Fix package-lock.json sync
-      run: |
-        rm -f package-lock.json
-        npm install --package-lock-only
-    
     - name: Build and push exam-generator image
       uses: docker/build-push-action@v5
       with:
